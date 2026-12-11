@@ -1,14 +1,26 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/F3j_ac3s)
-# OCSF Mediator Example
+# Lab 7 — Multiplayer Tic-Tac-Toe
 
-## Structure
-Pay attention to the three modules:
-1. **client** - a simple client built using JavaFX and OCSF. We use EventBus (which implements the mediator pattern) in order to pass events between classes (in this case: between SimpleClient and PrimaryController.
-2. **server** - a simple server built using OCSF.
-3. **entities** - a shared module where all the entities of the project live.
+Two JavaFX clients play through an OCSF server. The server assigns X and O, chooses the starting player, validates moves, and sends both players the updated board. Each client uses GreenRobot EventBus to update its screen. The project builds on the [lecturer's starter project](https://github.com/DorKovachi/OCSFwarningApp).
 
-## Running
-1. Run Maven install **in the parent project**.
-2. Run the server using the exec:java goal in the server module.
-3. Run the client using the javafx:run goal in the client module.
-4. Press the button and see what happens!
+## Run the game
+
+The packaged JARs were tested with 64-bit Windows and Temurin JDK 25.0.5. Run these commands from the repository root.
+
+1. On the host computer, start the server and leave its terminal open.
+
+   ```powershell
+   java -jar jars/server.jar
+   ```
+
+2. Launch one client per player in a separate terminal.
+
+   ```powershell
+   java -jar jars/client.jar
+   ```
+
+3. Enter the server address and port `3000`, then click **Connect**. Use `localhost` on the host. On a second computer, use the host's LAN IPv4 address. Both computers need network access to the host on TCP port 3000.
+4. The first player waits for the second to connect. When the game starts, the player whose screen says **Your turn** selects an empty cell.
+
+## Build from source
+
+Run `mvn clean install` from the repository root to build the shared messages in `entities`, the OCSF server in `server`, and the JavaFX application in `client`.
